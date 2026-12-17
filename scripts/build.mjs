@@ -1,0 +1,34 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { resolve, dirname, extname } from 'node:path';
+import { createHash } from 'node:crypto';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+const version = pkg.version;
+if(!/^\d+\.\d+\.\d+(?:-[\da-z.-]+)?$/i.test(version)) throw new Error('Invalid package version');
+const manifest=JSON.parse(readFileSync(resolve(root,'assets/manifest.json'),'utf8'));
+const assets={};
+const mime={'.webp':'image/webp','.png':'image/png'};
+for(const [key,relative] of Object.entries(manifest)){
+  const path=resolve(root,relative);
+  const type=mime[extname(path)];
+  if(!type) throw new Error('Unsupported asset type: '+path);
+  assets[key]='data:'+type+';base64,'+readFileSync(path).toString('base64');
+}
+const source=readFileSync(resolve(root,'src/k2-christmas.template.js'),'utf8');
+if((source.match(/__EMBEDDED_ASSETS__/g)||[]).length!==1) throw new Error('Missing or repeated asset marker');
+const license=readFileSync(resolve(root,'LICENSE'),'utf8').trimEnd();
+const licenseHeader='/*!\n'+license.split('\n').map(line=>' * '+line).join('\n')+'\n */\n';
+const output=licenseHeader+source.replaceAll('__K2C_VERSION__',version).replace('__EMBEDDED_ASSETS__',JSON.stringify(assets));
+if(output.includes('__K2C_VERSION__')||output.includes('__EMBEDDED_ASSETS__'))throw new Error('Unresolved build marker');
+mkdirSync(resolve(root,'dist'),{recursive:true});
+const fileName='K2Christmas.v'+version+'.js';
+writeFileSync(resolve(root,'dist',fileName),output);
+const loader=readFileSync(resolve(root,'src/data-label.template.html'),'utf8').replaceAll('__K2C_VERSION__',version);
+mkdirSync(resolve(root,'examples'),{recursive:true});
+writeFileSync(resolve(root,'examples/data-label.html'),loader);
+const smoke=readFileSync(resolve(root,'src/smoke-test.template.html'),'utf8').replaceAll('__K2C_VERSION__',version);
+writeFileSync(resolve(root,'dist','smoke-test.html'),smoke);
+const sha=createHash('sha256').update(output).digest('hex');
+writeFileSync(resolve(root,'dist','SHA256SUMS.txt'),sha+'  '+fileName+'\n');
+console.log('Built '+fileName+' ('+Buffer.byteLength(output)+' bytes)\nSHA-256: '+sha);

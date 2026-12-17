@@ -1,0 +1,11 @@
+{
+  "classic": "assets/headers/classic.webp",
+  "midnight": "assets/headers/midnight.webp",
+  "winter": "assets/headers/winter.webp",
+  "nordic": "assets/headers/nordic.webp",
+  "snowcap": "assets/headers/snowcap.png",
+  "classicWallpaper": "assets/backgrounds/classic.webp",
+  "midnightWallpaper": "assets/backgrounds/midnight.webp",
+  "winterWallpaper": "assets/backgrounds/winter-overlay.webp",
+  "nordicWallpaper": "assets/backgrounds/nordic.webp"
+}

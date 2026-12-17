@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K2 Christmas Edition — Server Smoke Test</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#e3e9e5;color:#31453d;font-size:14px}
+button,input,select,textarea{font:inherit}
+button,select{cursor:pointer}
+.controlbar{position:relative;z-index:5;background:white;border-bottom:1px solid #d9e0dd;padding:14px 20px}
+.controlbar-inner{max-width:1200px;margin:auto;display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.brand{margin-right:auto}.brand b{display:block;font-size:17px;color:#205b40}.brand small{display:block;color:#718278;margin-top:3px}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controls label{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px}
+.controls select,.controls button{border:1px solid #bac9bf;border-radius:5px;padding:7px 10px;background:white;color:#285a43}
+.controls input{accent-color:#285a43}
+.controls button.primary{background:#285a43;color:white}
+.test-status{max-width:1200px;margin:8px auto 0;font-size:12px;color:#64786c}
+.runtime-form{padding:25px 18px 45px;min-height:calc(100vh - 100px)}
+.form{max-width:960px;margin:auto;padding:18px;background:#fff;border-radius:5px;box-shadow:0 8px 30px #0a2d1726}
+.form-title{display:flex;align-items:center;justify-content:space-between;padding:4px 0 16px}
+.form-title h1{font-size:24px;line-height:1;margin:0;color:#314a3e}.form-title small{color:#78867e}
+.view{margin-bottom:16px}
+.panel-header,.grid-header,.panel-header-c{height:30px;min-height:30px;background:var(--view-header-background-color)}
+.panel-header-wrapper,.grid-header-wrapper{height:30px;min-height:30px;display:flex;align-items:center;justify-content:space-between;background:var(--view-header-background-color)}
+.panel-header-text,.grid-header-text{flex:1;min-width:0;padding-left:11px;line-height:24px;color:var(--view-header-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel-header-text span,.grid-header-text span{display:block;overflow:hidden;text-overflow:ellipsis}
+.panel-header-controls,.grid-header-controls{display:flex;align-items:center;padding:0 10px 0 3px}
+.collapse-vertical{border:0;background:transparent;color:var(--view-expansion-icon-base-color);height:21px;width:22px;padding:0;font-size:18px;line-height:1}
+.panel-body,.grid-body{padding:15px 10px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 26px}
+.field{display:flex;flex-direction:column;gap:6px;color:#5c6c65}
+.field input,.field select,.field textarea{border:1px solid #d3ddd7;border-radius:4px;width:100%;padding:8px 10px;background:white;color:#31453d}
+.field.wide{grid-column:1/-1}
+.field textarea{min-height:52px;resize:vertical}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #e1e9e3}th{background:#eff3f0;font-weight:600}tbody tr:nth-child(even){background:#f8faf8}
+.footer{display:flex;justify-content:space-between;align-items:center;padding:10px 0;color:#77877a;font-size:12px}
+.footer button{border:1px solid #d2dcd5;background:#fff;color:#285a43;border-radius:4px;padding:8px 13px}
+.footer button:first-of-type{background:#285a43;color:#fff}
+.theme-entry{--view-header-background-color:#dce5df;--view-header-text-color:#314b3c;--view-expansion-icon-base-color:#314b3c;--form-background-color:#fff;--page-background-color:#e3e9e5}
+@media(max-width:600px){.fields{grid-template-columns:1fr}.form{padding:12px}.table-scroll{overflow-x:auto}table{min-width:550px}.brand{width:100%}}
+</style>
+</head>
+<body class="theme-entry">
+<header class="controlbar">
+<div class="controlbar-inner">
+ <div class="brand"><b>K2 Christmas Edition · v__K2C_VERSION__</b><small>Standalone smoke test, not a native K2 Runtime form</small></div>
+ <div class="controls">
+ <label>Theme <select id="theme"><option value="classic">Classic Christmas</option><option value="winter">Winter Elegance</option><option value="midnight">Midnight Christmas</option><option value="nordic">Nordic Christmas</option></select></label>
+ <label>Header <select id="height"><option value="48">48 px</option><option value="42">42 px</option><option value="56">56 px</option><option value="native">Native</option></select></label>
+ <label><input type="checkbox" id="backdrop" checked>Background</label><label><input type="checkbox" id="decor" checked>Decor</label><label><input type="checkbox" id="snow" checked>Snow</label>
+ <button id="enable" class="primary">Enable</button><button id="disable">Disable</button>
+ </div>
+</div><div class="test-status" id="status" role="status">Loading standalone runtime…</div>
+</header>
+<main class="runtime-form">
+<div class="form">
+ <div class="form-title"><h1>Purchase Requisition</h1><small>Demo only</small></div>
+ <div class="row">
+ <div class="view"><div class="innerpanel"><section class="panel with-header">
+ <div class="panel-header"><div class="panel-header-c"><div class="panel-header-wrapper">
+ <div class="panel-header-text"><span data-sf-title="Request Details">Request Details</span></div><div class="panel-header-controls"><button class="collapse-vertical" aria-label="Collapse or expand request details" aria-expanded="true">⌃</button></div>
+ </div></div></div>
+ <div class="panel-body"><div class="fields">
+ <label class="field">Request number<input value="PR-2026-0042"></label>
+ <label class="field">Requester name<input value="Alex Morgan"></label>
+ <label class="field">Department<input value="Information Technology"></label>
+ <label class="field">Priority<select><option>Normal</option><option>High</option><option>Urgent</option></select></label>
+ <label class="field">Cost center<input value="IT-001"></label>
+ <label class="field">Required delivery date<input type="date" value="2026-12-25"></label>
+ <label class="field wide">Business justification<textarea>Equipment required for the new project team.</textarea></label>
+ </div></div>
+ </section></div></div></div>
+ <div class="row">
+ <div class="view"><div class="innerpanel"><section class="grid with-header">
+ <div class="grid-header"><div class="grid-header-wrapper"><div class="grid-header-text"><span data-sf-title="Requested Items">Requested Items</span></div><div class="grid-header-controls"><button class="collapse-vertical" aria-label="Collapse or expand requested items" aria-expanded="true">⌃</button></div></div></div>
+ <div class="grid-body"><div class="table-scroll">
+ <table><thead><tr><th>Item description</th><th>Category</th><th>Quantity</th><th>Unit price</th></tr></thead><tbody><tr><td>Laptop docking station</td><td>IT Equipment</td><td>4</td><td>145.00</td></tr><tr><td>Wireless keyboard</td><td>Accessories</td><td>6</td><td>65.00</td></tr><tr><td>27-inch monitor</td><td>IT Equipment</td><td>4</td><td>280.00</td></tr></tbody></table>
+ </div></div></section></div></div></div>
+ <div class="row"><div class="view"><div class="innerpanel"><section class="panel without-header"><div class="footer"><span>Headerless View · unchanged</span><div><button id="santa">Send to Santa</button> <button id="cancel">Cancel</button></div></div></section></div></div></div>
+</div></main>
+<script src="./K2Christmas.v__K2C_VERSION__.js"></script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id), status=$('status');
+ function display(message){
+   if(!window.K2Christmas){status.textContent='FAIL: standalone JS could not be loaded. Check the URL and Network tab.';return;}
+   const s=K2Christmas.getStatus();
+   status.textContent=(message?message+' · ':'')+'v'+s.version+' · '+(s.enabled?'Enabled':'Disabled')+' · '+s.decoratedHeaders+' headers · '+s.headerArtworkApplied+' artwork layers · height '+(s.headerHeights.join(', ')||'native')+' · '+s.headerlessViews+' headerless View(s)';
+ }
+ function apply(){
+   if(!window.K2Christmas){display();return;}
+   try{
+     const height=$('height').value;
+     K2Christmas.enable({theme:$('theme').value,headerHeight:height==='native'?null:Number(height),background:$('backdrop').checked,decorations:$('decor').checked,snow:$('snow').checked});
+     display('PASS: module loaded');
+   }catch(e){status.textContent='FAIL: '+e.message;}
+ }
+ $('enable').addEventListener('click',apply);
+ $('disable').addEventListener('click',()=>{if(window.K2Christmas)K2Christmas.disable();display();});
+ ['theme','height','backdrop','decor','snow'].forEach(id=>$(id).addEventListener('change',apply));
+ document.querySelectorAll('.collapse-vertical').forEach(b=>b.addEventListener('click',()=>{
+   const container=b.closest('.panel,.grid'),content=container.querySelector('.panel-body,.grid-body');
+   const hidden=content.hidden=!content.hidden;b.setAttribute('aria-expanded',String(!hidden));b.textContent=hidden?'⌄':'⌃';
+ }));
+ $('santa').addEventListener('click',()=>display('Demo only: Santa received no data.'));
+ $('cancel').addEventListener('click',()=>display('Demo only: no data was changed.'));
+ apply();
+})();
+</script>
+</body>
+</html>

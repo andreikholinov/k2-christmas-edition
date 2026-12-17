@@ -1,0 +1,35 @@
+<!-- K2 Christmas Edition v__K2C_VERSION__
+     Set the SmartForm Data Label to Literal and replace the URL with your deployment URL. -->
+<script>
+(function () {
+    var settings = {
+        theme: "classic",
+        background: true,
+        viewHeaders: true,
+        headerHeight: 48,
+        decorations: true,
+        snow: true,
+        snowIntensity: "light"
+    };
+    function startChristmas() {
+        if (!window.K2Christmas || window.K2Christmas.version !== "__K2C_VERSION__") {
+            console.error("[K2Christmas] Expected v__K2C_VERSION__. Reload the form after switching versions.");
+            return;
+        }
+        window.K2Christmas.enable(settings);
+    }
+    if (window.K2Christmas) { startChristmas(); return; }
+    var id = "k2-christmas-loader-" + "__K2C_VERSION__".replace(/[^a-zA-Z0-9]/g, "-");
+    var existing = document.getElementById(id);
+    if (existing) { existing.addEventListener("load", startChristmas, { once: true }); return; }
+    var script = document.createElement("script");
+    script.id = id;
+    script.src = "/extensions/k2-christmas/K2Christmas.v__K2C_VERSION__.js";
+    script.onload = startChristmas;
+    script.onerror = function () {
+        console.error("[K2Christmas] Unable to load " + script.src);
+        if (script.parentNode) script.parentNode.removeChild(script);
+    };
+    (document.head || document.documentElement).appendChild(script);
+})();
+</script>

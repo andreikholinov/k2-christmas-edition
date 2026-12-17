@@ -1,0 +1,15 @@
+{
+  "name": "k2-christmas-edition",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone seasonal decoration for K2 SmartForms and Style Profiles",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/runtime-lifecycle.cjs",
+    "check": "npm run build && npm test"
+  }
+}
